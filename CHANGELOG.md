@@ -5,6 +5,60 @@ writes it from the `feat:` and `fix:` commits since the last tag, grouped by pla
 scope), and the release workflow publishes it as the release notes. Since 1.1.2 every release ships
 every platform (one with nothing new says No changes); earlier ones shipped only those listed. Lines under `## Unreleased` become the release's summary. The Chinese changelog for users is `site/changelog.json`.
 
+## 1.12.0 — 2026-12-05
+
+### Mac
+
+#### New
+
+- Russian joins the languages Cicada listens to, translates and speaks ([742ccca](https://github.com/wquguru/cicada/commit/742ccca1c00a3844207494c4070bf5b366dfef6e))
+- Connecting AirPods starts translating on its own ([ad0799e](https://github.com/wquguru/cicada/commit/ad0799e3bf794320bf791daea0f8423eaab265d0))
+- Russian joins the interface ([61d4e38](https://github.com/wquguru/cicada/commit/61d4e38a43a218a2c59729c507993aa0b115f5bc))
+- Every screen in the app speaks Russian ([f7b1c5d](https://github.com/wquguru/cicada/commit/f7b1c5d088dcd8880bedfea6403e535cfa41e6b0))
+
+#### Fixed
+
+- Release the record track's audio at every line cut instead of keeping the whole meeting in memory ([3388375](https://github.com/wquguru/cicada/commit/33883755b99bfe5288a6702e8b015b1068ab50fd))
+- Live notes stop resending the whole meeting every 45 s when the AI service's reply keeps failing ([42e4c07](https://github.com/wquguru/cicada/commit/42e4c073e300b7f747b13b65182f7620fb88f1bb))
+- A failed record-track cut no longer aborts the live line cut ([852fa2a](https://github.com/wquguru/cicada/commit/852fa2a9ddbac876fc6226ab83be30433dcab669))
+
+### Windows
+
+#### New
+
+- Russian joins the languages Cicada listens to, translates and speaks ([742ccca](https://github.com/wquguru/cicada/commit/742ccca1c00a3844207494c4070bf5b366dfef6e))
+
+#### Fixed
+
+- A long interpreting voice is no longer cut off 20 s after it starts while audio keeps arriving ([60d28c9](https://github.com/wquguru/cicada/commit/60d28c94c870602cfa31f7378171cd6f65405825))
+
+### Android
+
+#### New
+
+- Russian joins the languages Cicada listens to, translates and speaks ([742ccca](https://github.com/wquguru/cicada/commit/742ccca1c00a3844207494c4070bf5b366dfef6e))
+- The Android app speaks Russian ([e77b78c](https://github.com/wquguru/cicada/commit/e77b78c229b3339ba6e5718605a84ad68f5d9c29))
+
+### Linux
+
+#### New
+
+- Russian joins the languages Cicada listens to, translates and speaks ([742ccca](https://github.com/wquguru/cicada/commit/742ccca1c00a3844207494c4070bf5b366dfef6e))
+- The Linux app speaks Russian ([3e9ab2e](https://github.com/wquguru/cicada/commit/3e9ab2e0674316dddc18d7791af8b0faf9cf19eb))
+
+### iOS
+
+#### New
+
+- Russian joins the languages Cicada listens to, translates and speaks ([742ccca](https://github.com/wquguru/cicada/commit/742ccca1c00a3844207494c4070bf5b366dfef6e))
+- Russian joins the interface ([61d4e38](https://github.com/wquguru/cicada/commit/61d4e38a43a218a2c59729c507993aa0b115f5bc))
+- Every screen in the app speaks Russian ([f7b1c5d](https://github.com/wquguru/cicada/commit/f7b1c5d088dcd8880bedfea6403e535cfa41e6b0))
+
+### Website
+
+- The website is available in Russian ([f176d91](https://github.com/wquguru/cicada/commit/f176d913c1c784bee92e9c6e04a8be6245f5a418))
+- The README is available in Russian ([bc77d10](https://github.com/wquguru/cicada/commit/bc77d10395899014eab7ca21eb52268846c36fe5))
+
 ## 1.11.0 — 2026-11-29
 
 The iPhone and iPad app is out as a public beta: on iOS or iPadOS 26 or later, install it with TestFlight from https://testflight.apple.com/join/6qzpqJQf. The Mac app is now notarized by Apple, so it opens with a double-click.
