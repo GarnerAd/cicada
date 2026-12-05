@@ -6,6 +6,7 @@ Sources/Cicada/AIProviders.swift
 Sources/Cicada/AICheck.swift
 Sources/Cicada/Notes.swift
 Sources/Cicada/HeardText.swift
+Sources/Cicada/Headphones.swift
 Sources/Cicada/MeetingEnd.swift
 Sources/Cicada/Localization.swift
 Sources/Cicada/Voices.swift

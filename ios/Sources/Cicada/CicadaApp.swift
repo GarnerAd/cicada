@@ -1,3 +1,4 @@
+import AVFoundation
 import Combine
 import SwiftUI
 
@@ -17,6 +18,7 @@ struct CicadaApp: App {
                 .onOpenURL { if !model.openedFile($0) { model.open($0) } }
                 .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
                     model.room.appBecameActive()
+                    model.headphonesChecked()
                 }
                 .modifier(DevWindow(model: model))
         }
@@ -35,6 +37,8 @@ enum Pref {
     static let askNames = "askNames"
     static let hear = "iosHear"
     static let myLang = "iosMyLang"
+    static let autoHeadphones = "iosAutoHeadphones"
+    static let headphonesMode = "iosHeadphonesMode"
     static let welcomed = "iosWelcomed"
     static let recordAudio = "recordAudio"
     static let silenceEnd = "silenceEnd"
@@ -136,6 +140,7 @@ final class AppModel: ObservableObject {
     @Published var importProblem: String?
     let pip = PiPSubtitles()
     private var roomWatch: AnyCancellable?
+    private var headphoneWatch: NSObjectProtocol?
     let liveActivity = LiveActivityController()
     let vocabulary = Vocabulary(url: Vocabulary.defaultURL)
     lazy var fixes = makeFixes()
@@ -171,7 +176,8 @@ final class AppModel: ObservableObject {
     init() {
         UserDefaults.standard.register(defaults: [Pref.source: "auto", Pref.voices: true, Pref.model: LingClient.models[0], Pref.notesLanguage: "mine",
                                                   Pref.fixMisheard: true, Pref.askNames: true, Pref.recordAudio: true,
-                                                  Pref.silenceEnd: "prompt", Pref.silenceMinutes: 10.0])
+                                                  Pref.silenceEnd: "prompt", Pref.silenceMinutes: 10.0,
+                                                  Pref.autoHeadphones: false, Pref.headphonesMode: "subtitles"])
         TranscriptExport.voices = UserDefaults.standard.bool(forKey: Pref.voices)
         ling.config = { AIPrefs.config }
         AIPrefs.applyVoices()
@@ -190,6 +196,10 @@ final class AppModel: ObservableObject {
         HostRecognizer.install()
         #endif
         DebugChannel.listen(self)
+        headphoneWatch = NotificationCenter.default.addObserver(forName: AVAudioSession.routeChangeNotification,
+                                                               object: AVAudioSession.sharedInstance(), queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.headphonesChecked() }
+        }
         IntentHub.run = { [weak self] action in self?.intent(action) }
         debugLog("ios launch \(DevBuild.label ?? "release") sessions=\(store.sessions.count) key=\(ling.hasKey)")
         if ling.hasKey { Task { await ling.check() } }
@@ -224,6 +234,23 @@ final class AppModel: ObservableObject {
     }
 
     func stopListening() { room.stop() }
+
+    func headphonesChecked(_ route: HeadphoneRoute? = nil) {
+        let route = route ?? (room.isRunning || showFace ? HeadphoneWatch.route() : HeadphoneWatch.peek())
+        let previous = HeadphoneMemory.last
+        HeadphoneMemory.note(route)
+        let defaults = UserDefaults.standard
+        guard let action = HeadphonesAutoStart.decide(route: route, after: previous,
+                                                      enabled: defaults.bool(forKey: Pref.autoHeadphones),
+                                                      mode: HeadphonesAutoStart.mode(defaults.string(forKey: Pref.headphonesMode)),
+                                                      busy: room.isRunning || showFace,
+                                                      ready: !showWelcome) else { return }
+        debugLog("headphones: \(route?.code ?? "none") → \(action)")
+        switch action {
+        case .listen: startListening()
+        case .interpret: openFace()
+        }
+    }
 
     func showOnLockScreen(_ line: RoomListen.Line) {
         var shown = line

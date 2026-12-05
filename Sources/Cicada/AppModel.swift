@@ -1826,6 +1826,8 @@ final class AppModel: ObservableObject {
             roomListen.echoGate.forced = arg == "real" ? nil : arg != "off"
         case "roomMicSilent":
             RoomMic.simulateSilence = arg != "off"
+        case "headphones":
+            headphonesChecked(HeadphoneRoute.from(code: arg) ?? (arg == "off" ? .other : .airPods))
         case "roomMic":
             setRoomMic(arg == "auto" ? "" : arg)
         case "roomMicGone":
@@ -2567,6 +2569,28 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, UNUs
         DockIcon.show(live: model.running)
     }
 
+    func outputDeviceRoute() -> HeadphoneRoute {
+        guard let device = AudioDevices.defaultOutput else { return .other }
+        let t = AudioDevices.transport(device.id)
+        return HeadphoneRoute.of(name: device.name,
+                                 wireless: t == kAudioDeviceTransportTypeBluetooth || t == kAudioDeviceTransportTypeBluetoothLE)
+    }
+
+    func headphonesChecked(_ route: HeadphoneRoute? = nil) {
+        let route = route ?? outputDeviceRoute()
+        let previous = HeadphoneMemory.last
+        HeadphoneMemory.note(route)
+        guard let action = HeadphonesAutoStart.decide(route: route, after: previous,
+                                                     enabled: settings.autoStartHeadphones,
+                                                     mode: .subtitles,
+                                                     busy: listen.isRunning || speak.phase != .idle,
+                                                     ready: onboardingWindow == nil) else { return }
+        debugLog("headphones: \(route.code) → \(action)")
+        switch action {
+        case .listen, .interpret: start()
+        }
+    }
+
     // MARK: Output device changes
 
     private func installDeviceListener() {
@@ -2590,6 +2614,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, UNUs
                 self?.model.listen.reconnectAudio()
                 self?.model.roomListen.echoGate.reset()
                 self?.model.refreshOutputs()
+                self?.model.headphonesChecked()
             }
         }
         deviceWork = work

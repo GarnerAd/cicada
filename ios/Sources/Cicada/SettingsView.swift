@@ -13,6 +13,8 @@ struct SettingsView: View {
     @AppStorage(Pref.silenceEnd) private var silenceEnd = "prompt"
     @AppStorage(Pref.silenceMinutes) private var silenceMinutes = 10.0
     @AppStorage(Pref.notesLanguage) private var notesLanguage = "mine"
+    @AppStorage(Pref.autoHeadphones) private var autoHeadphones = false
+    @AppStorage(Pref.headphonesMode) private var headphonesMode = "subtitles"
 
     var body: some View {
         NavigationStack {
@@ -74,6 +76,23 @@ struct SettingsView: View {
                                 .labelsHidden()
                                 .tint(Ink.ok)
                         }, L("只存在这台手机上，会议记录里能回放原声"))
+                        Hairline()
+                        helped(row(Text("连上耳机就自动开始")) {
+                            Toggle(isOn: $autoHeadphones) { Text("连上耳机就自动开始") }
+                                .labelsHidden()
+                                .tint(Ink.ok)
+                        }, L("连上 AirPods 等蓝牙耳机时自动开始。知了要在前台，手机才看得到耳机"))
+                        if autoHeadphones {
+                            Hairline()
+                            row(Text("开始做什么")) {
+                                Picker(selection: $headphonesMode) {
+                                    Text("只出字幕").tag("subtitles")
+                                    Text("直接翻给对方听").tag("interpret")
+                                } label: { Text("开始做什么") }
+                                .pickerStyle(.menu)
+                                .tint(Ink.secondary)
+                            }
+                        }
                     }
                     SectionLabel(text: L("结束会议"))
                     Card {

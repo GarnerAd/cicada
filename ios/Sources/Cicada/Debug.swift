@@ -43,6 +43,8 @@ extension AppModel {
             tab = .records
         case "listen", "start":
             startListening()
+        case "headphones":
+            headphonesChecked(HeadphoneRoute.from(code: arg) ?? (arg == "off" ? .other : .airPods))
         case "window":
             let s = UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.screen.bounds.size }.first ?? .zero
             let (short, long) = (min(s.width, s.height), max(s.width, s.height))

@@ -700,6 +700,10 @@ struct SettingsView: View {
                     Toggle("开始听时打开麦克风", isOn: $settings.autoMicOnStart)
                         .toggleStyle(.switch).labelsHidden().controlSize(.small).tint(Palette.ink)
                 }
+                SettingsRow(title: L("连上耳机就自动开始"), detail: L("连上 AirPods 等蓝牙耳机时，自动开始听")) {
+                    Toggle("连上耳机就自动开始", isOn: $settings.autoStartHeadphones)
+                        .toggleStyle(.switch).labelsHidden().controlSize(.small).tint(Palette.ink)
+                }
                 SettingsRow(title: L("说话人识别"), detail: L("按声音标出说话人 1、2…，只在这台 Mac 上处理")) {
                     Toggle("说话人识别", isOn: $settings.speakerVoices)
                         .toggleStyle(.switch).labelsHidden().controlSize(.small).tint(Palette.ink)

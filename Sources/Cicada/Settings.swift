@@ -201,6 +201,9 @@ final class AppSettings: ObservableObject {
     @Published var autoMicOnStart: Bool {
         didSet { save() }
     }
+    @Published var autoStartHeadphones: Bool {
+        didSet { save() }
+    }
     @Published var roomMicUID: String {
         didSet { save() }
     }
@@ -264,6 +267,7 @@ final class AppSettings: ObservableObject {
         silenceMinutes = defaults.object(forKey: "silenceMinutes") as? Double ?? 10
         listenSource = ["room", "both"].contains(defaults.string(forKey: "listenSource")) ? defaults.string(forKey: "listenSource")! : "system"
         autoMicOnStart = defaults.bool(forKey: "autoMicOnStart")
+        autoStartHeadphones = defaults.bool(forKey: "autoStartHeadphones")
         roomMicUID = defaults.string(forKey: "roomMicUID") ?? ""
         diagnostics = defaults.object(forKey: "diagnostics") as? Bool ?? DevBuild.isDev
         notesCapturable = defaults.bool(forKey: "notesCapturable")
@@ -327,6 +331,7 @@ final class AppSettings: ObservableObject {
         defaults.set(silenceMinutes, forKey: "silenceMinutes")
         defaults.set(listenSource, forKey: "listenSource")
         defaults.set(autoMicOnStart, forKey: "autoMicOnStart")
+        defaults.set(autoStartHeadphones, forKey: "autoStartHeadphones")
         defaults.set(roomMicUID, forKey: "roomMicUID")
         defaults.set(diagnostics, forKey: "diagnostics")
         defaults.set(notesCapturable, forKey: "notesCapturable")
