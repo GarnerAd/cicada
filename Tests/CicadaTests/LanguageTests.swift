@@ -5,7 +5,7 @@ import Testing
     @Test(arguments: [
         ("zh-Hans-CN", "zh-CN"), ("zh-Hans-CA", "zh-CN"), ("zh-Hant-TW", "zh-TW"),
         ("zh-TW", "zh-TW"), ("zh-HK", "zh-TW"), ("zh-CN", "zh-CN"),
-        ("en-CA", "en"), ("ja-JP", "ja"), ("pt-BR", "pt"),
+        ("en-CA", "en"), ("ja-JP", "ja"), ("pt-BR", "pt"), ("ru-RU", "ru"),
     ])
     func systemLanguageMapsToTranslationCode(id: String, code: String) {
         #expect(translationCode(forSystemLanguage: id) == code)
@@ -48,6 +48,14 @@ import Testing
         #expect(LanguageDetector.score(conf: 0.8, chars: latin.count, text: latin, lang: japanese) == 0.8 * 0.75)
         #expect(LanguageDetector.score(conf: 0.8, chars: native.count, text: native, lang: japanese) == 0.8)
     }
+
+    @Test func russianModelWritingLatinIsPenalised() {
+        let russian = sourceLanguages.first { $0.code == "ru" }!
+        let latin = "hello there everyone"
+        let native = "здравствуйте коллеги"
+        #expect(LanguageDetector.score(conf: 0.8, chars: latin.count, text: latin, lang: russian) == 0.8 * 0.75)
+        #expect(LanguageDetector.score(conf: 0.8, chars: native.count, text: native, lang: russian) == 0.8)
+    }
 }
 
 @Suite struct FollowSystemTests {
@@ -77,7 +85,16 @@ import Testing
     @Test func speakLocaleComesFromMyLanguage() {
         #expect(speakLocale(forLanguage: "zh-TW") == "zh-CN")
         #expect(speakLocale(forLanguage: "ja") == "ja-JP")
+        #expect(speakLocale(forLanguage: "ru") == "ru-RU")
         #expect(speakLocale(forLanguage: "it") == "en-US")
+    }
+
+    @Test func russianIsOfferedBothWays() {
+        #expect(sourceLanguages.contains { $0.code == "ru" && $0.locale == "ru-RU" })
+        #expect(targetLanguages.contains { $0.code == "ru" })
+        #expect(targetName("ru") == "Русский")
+        #expect(joiner(for: "ru") == " ")
+        #expect(followSystemTarget(source: "en", systemLanguages: ["ru-RU"]) == "ru")
     }
 
     @Test func likelyLanguagesPutLastThenSystemThenEnglish() {

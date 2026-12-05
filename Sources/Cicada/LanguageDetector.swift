@@ -36,7 +36,7 @@ enum LanguageDetector {
         guard chars > 0 else { return 0 }
         let lengthFactor = min(1.0, Double(chars) / 6.0)
         var scriptFactor = 1.0
-        if ["ja", "zh-CN", "ko"].contains(lang.code) {
+        if ["ja", "zh-CN", "ko", "ru"].contains(lang.code) {
             let letters = text.unicodeScalars.filter { CharacterSet.letters.contains($0) }
             let latin = letters.filter { $0.isASCII }.count
             if !letters.isEmpty, Double(latin) / Double(letters.count) > 0.5 { scriptFactor = 0.75 }

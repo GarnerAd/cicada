@@ -801,7 +801,7 @@ final class ListenEngine {
 
     private func checkForeignLetters(_ text: String) {
         guard sourceMode == .auto, !detection.due, !cloudListening, let code = activeLang?.code,
-              ["zh", "ja", "ko"].contains(where: { code.hasPrefix($0) }),
+              ["zh", "ja", "ko", "ru"].contains(where: { code.hasPrefix($0) }),
               Date().timeIntervalSince(lastForeignCheck) >= 8, HeardText.endsInLatin(text) else { return }
         lastForeignCheck = Date()
         debugLog("detect: Latin letters from the \(code) model, checking the language")
