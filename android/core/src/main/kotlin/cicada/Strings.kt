@@ -10,12 +10,13 @@ object Strings {
     @Volatile var language = "zh-Hans"; private set
 
     val locale: Locale get() = when (language) {
-        "en" -> Locale.ENGLISH; "ja" -> Locale.JAPANESE; "ko" -> Locale.KOREAN; else -> Locale.SIMPLIFIED_CHINESE
+        "en" -> Locale.ENGLISH; "ja" -> Locale.JAPANESE; "ko" -> Locale.KOREAN
+        "ru" -> Locale.forLanguageTag("ru-RU"); else -> Locale.SIMPLIFIED_CHINESE
     }
 
     fun load(ui: String, read: (String) -> String?) {
         val head = ui.split('-', '_')[0]
-        language = if (head == "en" || head == "ja" || head == "ko") head else "zh-Hans"
+        language = if (head in listOf("en", "ja", "ko", "ru")) head else "zh-Hans"
         val t = HashMap<String, String>()
         for (name in listOf("Localizable.strings", "Android.strings")) {
             read("$language.lproj/$name")?.let { t.putAll(parse(it)) }
@@ -24,8 +25,17 @@ object Strings {
         plurals = read("$language.lproj/Localizable.stringsdict")?.let { parsePlurals(it) } ?: emptyMap()
     }
 
-    private fun category(n: Any?): String =
-        if (language == "en" && (n as? Number)?.toDouble() == 1.0) "one" else "other"
+    private fun category(n: Any?): String {
+        if (language == "ru") {
+            val d = (n as? Number)?.toDouble() ?: return "other"
+            if (d != Math.floor(d)) return "other"
+            val i = Math.abs(d.toLong()) % 100
+            if (i % 10 == 1L && i != 11L) return "one"
+            if (i % 10 in 2L..4L && i !in 12L..14L) return "few"
+            return "many"
+        }
+        return if (language == "en" && (n as? Number)?.toDouble() == 1.0) "one" else "other"
+    }
 
     @JvmStatic fun L(key: String): String = table[key]?.takeIf { it.isNotEmpty() } ?: key
 
