@@ -1,5 +1,46 @@
 [
   {
+    "version": "1.12.0",
+    "date": null,
+    "title": "连上耳机就自动开始听，界面多了俄语",
+    "summary": "连上 AirPods 等蓝牙耳机，知了自己就开始听，iPhone 上还能直接开始面对面翻译。Mac、iPhone、iPad、Linux 和 Android 的界面都有俄语了，听和翻也能选俄语。",
+    "image": null,
+    "items": [
+      {
+        "kind": "new",
+        "platforms": [
+          "mac",
+          "ios"
+        ],
+        "title": "连上耳机就自动开始，不用再点开始。",
+        "text": "在设置里打开“连上耳机就自动开始”，连上 AirPods 或其他蓝牙耳机时知了自己开始听。Mac 上出字幕；iPhone 上可以只出字幕，也可以直接开始面对面翻译，译文从耳机里念出来。只会在耳机刚连上时触发，已经在听、正在引导或没有权限时不会打断。iPhone 要开着知了才看得到耳机连上。"
+      },
+      {
+        "kind": "new",
+        "platforms": [
+          "mac",
+          "ios",
+          "linux",
+          "android"
+        ],
+        "title": "界面有俄语了。",
+        "text": "Mac、iPhone、iPad、Linux 和 Android 版都能用俄语界面，设置、引导、错误提示和权限说明都翻了。俄语也能当选听的语言和翻译的语言。"
+      },
+      {
+        "kind": "improved",
+        "platforms": [
+          "mac",
+          "ios",
+          "linux",
+          "android",
+          "windows"
+        ],
+        "title": "俄语进了语言列表。",
+        "text": "来源语言和多语言翻译里都能选俄语，识别、字幕、纪要和整句翻译都跟着走。自然合成的声音还是那七种语言，俄语用系统自带的声音。"
+      }
+    ]
+  },
+  {
     "version": "1.11.0",
     "date": "2026-11-29",
     "title": "iPhone 版公开测试，Mac 版通过公证",
