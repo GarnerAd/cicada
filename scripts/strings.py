@@ -2,10 +2,10 @@
 import glob, json, os, re, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LANGS = ["en", "ja", "ko"]
+LANGS = ["en", "ja", "ko", "ru"]
 TABLE = os.path.join(ROOT, "Resources/{}.lproj/Localizable.strings")
 ZH = os.path.join(ROOT, "Resources/zh-Hans.lproj/Localizable.strings")
-DICT = os.path.join(ROOT, "Resources/en.lproj/Localizable.stringsdict")
+DICT = os.path.join(ROOT, "Resources/{}.lproj/Localizable.stringsdict")
 CJK = re.compile(r"[\u4e00-\u9fff]")
 SPEC = re.compile(r"%(?:\d+\$)?[-+ 0#]*\d*(?:\.\d+)?(lld|ld|d|@|f)")
 
@@ -90,11 +90,20 @@ def main():
         subprocess.run(["plutil", "-lint", "-s", path], check=True)
         print(f"{lang}: {len(keys)} keys, {len(missing)} missing, {len(unused)} unused, {len(todo)} TODO, {len(mismatch)} bad specifiers")
         bad |= bool(missing or todo or mismatch)
-    for k in load(DICT):
-        if k not in keys: print(f"unused plural  {k}")
+    for lang in [l for l in ["en"] + LANGS if os.path.exists(DICT.format(l))]:
+        plurals = load(DICT.format(lang))
+        for k in plurals:
+            if k not in keys: print(f"{lang} unused plural  {k}")
+        for k, v in plurals.items():
+            for rule in ("one", "other"):
+                if not isinstance(v, dict) or rule not in v:
+                    print(f"{lang} plural without {rule}  {k}")
+            categories = [c for c in ("one", "few", "many", "other") if isinstance(v, dict) and c in v]
+            if lang == "ru" and not {"one", "few", "many"} <= set(categories):
+                print(f"{lang} plural misses one/few/many  {k}")
     if "--write" in sys.argv:
         write(ZH, [(k, k, g) for k, g in keys.items()])
-    for p in (ZH, DICT):
+    for p in (ZH, *[DICT.format(l) for l in ["en"] + LANGS if os.path.exists(DICT.format(l))]):
         subprocess.run(["plutil", "-lint", "-s", p], check=True)
     sys.exit(1 if bad and "--write" not in sys.argv else 0)
 

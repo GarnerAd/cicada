@@ -1,0 +1,11 @@
+CFBundleName = "Cicada";
+CFBundleDisplayName = "Cicada";
+NSAudioCaptureUsageDescription = "Cicada слушает звук, который воспроизводит Mac, чтобы показывать субтитры в реальном времени.";
+NSMicrophoneUsageDescription = "Cicada слушает микрофон: показывает субтитры встречи в комнате и переводит то, что говорите вы, на язык собеседника.";
+NSSpeechRecognitionUsageDescription = "Cicada распознаёт речь, чтобы превращать звук в текст.";
+NSLocalNetworkUsageDescription = "Только чтобы подключиться к AI-серверу в вашей локальной сети. Cicada не ищет другие устройства и не подключается к ним.";
+NSDocumentsFolderUsageDescription = "Чтобы сохранять протокол и расшифровку каждой встречи в выбранную вами папку.";
+NSDesktopFolderUsageDescription = "Чтобы сохранять протокол и расшифровку каждой встречи в выбранную вами папку.";
+NSDownloadsFolderUsageDescription = "Чтобы сохранять протокол и расшифровку каждой встречи в выбранную вами папку.";
+NSRemovableVolumesUsageDescription = "Чтобы сохранять протокол и расшифровку каждой встречи в выбранную вами папку.";
+NSNetworkVolumesUsageDescription = "Чтобы сохранять протокол и расшифровку каждой встречи в выбранную вами папку.";
