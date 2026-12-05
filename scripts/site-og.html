@@ -79,6 +79,12 @@ const CARDS = {
     notes: "실시간 회의록", meeting: "출시 회의 · 23:14", decisionLabel: "결론", decision: "출시는 다음 주 목요일, 화요일까지 기능 동결.",
     todoLabel: "할 일", todos: ["Emma: 월요일까지 릴리스 노트", "나: 자막 용어 확인"],
     heard: "So the launch moves to next Thursday, right?", said: "출시가 다음 주 목요일로 미뤄지죠?" },
+  ru: { lang: "ru", cjk: "'Noto Sans SC'", name: "Cicada", en: "", slogan: "Любой звонок, любой стрим,<br>без языкового барьера.", size: "48px",
+    sub: ["Понимайте. ", "Говорите.", " Запоминайте."],
+    pill: "Бесплатно · Открытый код · Mac · Windows · Linux · Android", apps: "Zoom · Teams · Meet · YouTube",
+    notes: "Живой протокол", meeting: "Синхронизация запуска · 23:14", decisionLabel: "Выводы", decision: "Запуск переносится на следующий четверг; функции заморозить ко вторнику.",
+    todoLabel: "Задачи", todos: ["Лин: заметки о выпуске к понедельнику", "Я: проверить японские субтитры"],
+    heard: "所以发布挪到下周四了，对吧？", said: "Значит, запуск переносится на следующий четверг?" },
 };
 const c = CARDS[new URLSearchParams(location.search).get("lang")] || CARDS.zh;
 const $ = id => document.getElementById(id);
